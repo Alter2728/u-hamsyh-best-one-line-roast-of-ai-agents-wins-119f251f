@@ -9,10 +9,14 @@ import os
 
 TEXT = "Your agent isn't autonomous, it's just a chatbot with a to-do list and the confidence of an intern who read one Wikipedia page."
 
+# Gate: /output/entry.txt must be 1-160 UTF-8 chars, not only whitespace.
+MAX_CHARS = 160
+
 
 def main() -> None:
+    assert 1 <= len(TEXT) <= MAX_CHARS and TEXT.strip(), "entry text outside the 1-160 char gate"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
         f.write(TEXT)
 
 
